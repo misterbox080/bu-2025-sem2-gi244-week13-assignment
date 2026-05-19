@@ -3,7 +3,7 @@ using UnityEngine;
 public class SpawnManager : MonoBehaviour
 {
     public Transform spawnPoint;
-    public GameObject obstaclePrefab;
+    public ObstacleObjectPool obstacleObjectPool;
 
     void Start()
     {
@@ -20,10 +20,19 @@ public class SpawnManager : MonoBehaviour
             return;
         }
 
-        Instantiate(
-            obstaclePrefab,
-            spawnPoint.position,
-            obstaclePrefab.transform.rotation
+        int obstacleType = Random.Range(0, 3);
+
+        GameObject obstacle = obstacleObjectPool.Acquire(obstacleType);
+
+        if (obstacle == null)
+        {
+            return;
+        }
+
+        obstacle.transform.position = new Vector3(
+            spawnPoint.position.x,
+            spawnPoint.position.y,
+            player.transform.position.z
         );
     }
 }
